@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Funmike Rabbitry Farm</title>
+    <style>
+      :root {
+        --bg: #f6f8f5;
+        --surface: #ffffff;
+        --surface-alt: #edf4ef;
+        --primary: #1f6f43;
+        --primary-dark: #144d2e;
+        --accent: #d4a017;
+        --text: #1c241f;
+        --muted: #526058;
+        --border: #dce5de;
+        --danger-bg: #fff5f5;
+        --danger-border: #e53e3e;
+        --danger-text: #9b2c2c;
+        --radius: 14px;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      body.dark-theme {
+        --bg: #111613;
+        --surface: #1a221d;
+        --surface-alt: #212c25;
+        --primary: #2d9a5e;
+        --primary-dark: #1d6b40;
+        --accent: #e5b83b;
+        --text: #ecf2ee;
+        --muted: #a6b8ad;
+        --border: #2e3b33;
+        --danger-bg: #2a1818;
+        --danger-border: #f56565;
+        --danger-text: #feb2b2;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Buttons */
+      button,
+      .btn {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 9px;
+        padding: 0.55rem 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border: 1px solid transparent;
+        transition: transform 0.18s ease, background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      button:active,
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      .btn-outline:hover {
+        background: var(--surface-alt);
+      }
+
+      .btn-whatsapp {
+        background: #1ea952;
+        color: #fff;
+      }
+      .btn-whatsapp:hover {
+        background: #168640;
+      }
+
+      .btn-call {
+        background: #fff;
+        color: #144d2e;
+        border-color: #fff;
+      }
+
+      .theme-toggle {
+        background: var(--surface-alt);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.88rem;
+      }
+
+      /* INTERFACE 1: AUTH GATE */
+      #auth-screen {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(20, 77, 46, 0.12),
+          rgba(212, 160, 23, 0.08)
+        );
+      }
+
+      .auth-topbar {
+        width: 100%;
+        max-width: 920px;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1rem;
+      }
+
+      .auth-wrapper {
+        width: 100%;
+        max-width: 920px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        box-shadow: var(--shadow);
+        animation: fadeSlideUp 0.6s ease;
+      }
+
+      .auth-visual {
+        background: linear-gradient(145deg, #144d2e, #1f6f43);
+        color: #fff;
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .auth-visual img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+        margin-top: 1.2rem;
+        animation: floatGentle 4s ease-in-out infinite;
+      }
+
+      .auth-form-side {
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .auth-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        background: var(--surface-alt);
+        padding: 0.3rem;
+        border-radius: 10px;
+      }
+
+      .auth-tab {
+        flex: 1;
+        background: transparent;
+        color: var(--muted);
+        border: none;
+        padding: 0.55rem;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+
+      .auth-tab.active {
+        background: var(--surface);
+        color: var(--primary);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      /* INTERFACE 2: MAIN WEBSITE */
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        transition: background 0.3s ease;
+      }
+
+      .nav {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.85rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.9rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        padding: 0.35rem 0.65rem;
+        border-radius: 8px;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      }
+
+      .nav-links a:hover {
+        background: var(--surface-alt);
+      }
+
+      .nav-links a.active-tab {
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .nav-links a:active {
+        transform: scale(0.96);
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3.5rem;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #144d2e, #1f6f43);
+        color: #fff;
+        border-radius: 18px;
+        padding: 2.5rem 1.85rem;
+        display: grid;
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 1.75rem;
+        align-items: center;
+        box-shadow: 0 10px 28px rgba(20, 77, 46, 0.2);
+      }
+
+      .hero h1 {
+        margin: 0 0 0.65rem;
+        font-size: clamp(1.85rem, 4vw, 2.65rem);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        margin: 0;
+        opacity: 0.95;
+        font-size: 1.02rem;
+      }
+
+      /* Animated Rabbit Breed Slideshow */
+      .slideshow-box {
+        position: relative;
+        width: 100%;
+        height: 280px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.28);
+        background: #0f3821;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.9s ease-in-out, transform 4s ease-out;
+        transform: scale(1.06);
+      }
+
+      .slide.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slide-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+        color: #fff;
+        padding: 1.1rem 0.9rem 0.65rem;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.35rem;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(212, 160, 23, 0.24);
+        border: 1px solid rgba(212, 160, 23, 0.65);
+        color: #fff7dc;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.75rem;
+      }
+
+      section {
+        margin-top: 2.6rem;
+        animation: fadeSlideUp 0.7s ease;
+      }
+
+      h2 {
+        margin: 0 0 0.35rem;
+        color: var(--primary);
+        font-size: 1.55rem;
+      }
+
+      .section-sub {
+        margin: 0 0 1.2rem;
+        color: var(--muted);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.1rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+      }
+
+      .card h3 {
+        margin: 0 0 0.4rem;
+        color: var(--primary);
+      }
+
+      .breed-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 0.8rem;
+      }
+
+      .custom-breed-box {
+        margin-top: 1.1rem;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+      }
+
+      .scam-alert {
+        background: var(--danger-bg);
+        border: 1px solid var(--danger-border);
+        border-left: 6px solid var(--danger-border);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.35rem;
+        color: var(--text);
+      }
+
+      .scam-alert h3 {
+        margin: 0 0 0.45rem;
+        color: var(--danger-text);
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .scam-alert ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.2rem;
+      }
+
+      .quote-banner {
+        background: var(--surface-alt);
+        border-left: 5px solid var(--primary);
+        border-radius: var(--radius);
+        padding: 1.2rem 1.35rem;
+        font-style: italic;
+        color: var(--text);
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 0.75rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        margin-top: 0.3rem;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        font: inherit;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 2px solid rgba(45, 154, 94, 0.3);
+        border-color: var(--primary);
+      }
+
+      .pw-row {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.35rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .pw-row input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+
+      .status {
+        margin-top: 0.7rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary);
+        min-height: 1.2em;
+      }
+
+      .floating-wa {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 60;
+        background: #1ea952;
+        color: #fff;
+        padding: 0.75rem 1.05rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        animation: pulseWa 2.4s infinite;
+      }
+
+      footer {
+        background: #144d2e;
+        color: #e6efe9;
+        padding: 1.75rem 1.25rem;
+        margin-top: 3rem;
+      }
+
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.92rem;
+      }
+
+      .footer-inner a {
+        color: #fff;
+      }
+
+      /* Keyframe Animations */
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes floatGentle {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      @keyframes pulseWa {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(30, 169, 82, 0.55);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(30, 169, 82, 0);
+        }
+      }
+
+      @media (max-width: 820px) {
+        .auth-wrapper {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 1.75rem 1.25rem;
+        }
+        .slideshow-box {
+          height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== INTERFACE 1: LOGIN & REGISTER GATE ==================== -->
+    <div id="auth-screen">
+      <div class="auth-topbar">
+        <button type="button" class="theme-toggle" id="auth-theme-btn">
+          Dark Mode
+        </button>
+      </div>
+
+      <div class="auth-wrapper">
+        <div class="auth-visual">
+          <div>
+            <span class="badge">Official Customer Portal</span>
+            <h1
+              style="margin: 0 0 0.5rem; font-size: 1.95rem; line-height: 1.2"
+            >
+              Welcome to Funmike Rabbitry Farm
+            </h1>
+            <p style="margin: 0; opacity: 0.92; font-size: 0.96rem">
+              Please sign in to explore our available rabbit breeds, mating
+              services, training lectures, delivery info, and direct contact
+              channels. New users must register first.
+            </p>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80"
+            alt="Healthy white rabbit at Funmike Rabbitry Farm"
+          />
+        </div>
+
+        <div class="auth-form-side">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tab-login">
+              Login
+            </button>
+            <button type="button" class="auth-tab" id="tab-register">
+              New User Register
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form">
+            <h2 style="margin-bottom: 0.2rem; font-size: 1.35rem">
+              Customer Login
+            </h2>
+            <p
+              style="margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem"
+            >
+              Enter your registered email and password to continue.
+            </p>
+            <label for="login-email">Email Address</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+            />
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              placeholder="Enter your password"
+            />
+            <label class="pw-row">
+              <input type="checkbox" id="toggle-login-pw" /> Show password
+            </label>
+            <button
+              type="submit"
+              class="btn-primary"
+              style="width: 100%; margin-top: 1rem"
+            >
+              Log In to Farm
+            </button>
+            <div class="status" id="login-status"></div>
+          </form>
+
+          <!-- Registration Form -->
+          <form id="register-form" class="hidden">
+            <h2 style="margin-bottom: 0.2rem; font-size: 1.35rem">
+              Create Account
+            </h2>
+            <p
+              style="margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem"
+            >
+              New users must register first before logging in.
+            </p>
+            <label for="reg-email">Email Address</label>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+            />
+            <label for="reg-password">Create Password</label>
+            <input
+              id="reg-password"
+              type="password"
+              minlength="6"
+              required
+              placeholder="Minimum 6 characters"
+            />
+            <label class="pw-row">
+              <input type="checkbox" id="toggle-reg-pw" /> Show password
+            </label>
+            <button
+              type="submit"
+              class="btn-primary"
+              style="width: 100%; margin-top: 1rem"
+            >
+              Register Account
+            </button>
+            <div class="status" id="reg-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== INTERFACE 2: MAIN WEBSITE ==================== -->
+    <div id="main-app" class="hidden">
+      <header>
+        <div class="nav">
+          <a class="brand" href="#top">
+            <img
+              src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=300&q=80"
+              alt="Funmike Rabbitry Farm logo"
+            />
+            <span>Funmike Rabbitry Farm</span>
+          </a>
+          <nav class="nav-links">
+            <a href="#breeds">Breeds</a>
+            <a href="#services">Services</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#safety">Safety</a>
+            <a href="#feedback">Feedback</a>
+            <button type="button" class="theme-toggle" id="main-theme-btn">
+              Dark Mode
+            </button>
+            <span
+              id="session-pill"
+              style="
+                font-size: 0.84rem;
+                color: var(--primary);
+                font-weight: 600;
+              "
+            ></span>
+            <button type="button" class="btn-outline" id="nav-logout">
+              Logout
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top" class="container">
+        <section class="hero" style="margin-top: 0">
+          <div>
+            <span class="badge">Ondo State, Safe Nationwide Delivery</span>
+            <h1>Welcome to Funmike rabbitry farm</h1>
+            <p>
+              Rabbits are the most beautiful and loving animals you can have,
+              affordable, calm, and easy to care for. Whether you are buying
+              healthy rabbits, booking a mating session, or learning how to
+              successfully cross your rabbits, you are in the right place.
+            </p>
+            <div class="cta-row">
+              <a
+                class="btn btn-whatsapp"
+                href="https://wa.me/2349036462078?text=Hello%20Funmike%20Rabbitry%20Farm%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                target="_blank"
+                rel="noopener"
+              >
+                WhatsApp: 09036462078
+              </a>
+              <a class="btn btn-call" href="tel:+2349036462078">
+                Call: 09036462078
+              </a>
+            </div>
+          </div>
+
+          <!-- Animated Slideshow of Rabbit Breeds -->
+          <div
+            class="slideshow-box"
+            aria-label="Animated rabbit breeds gallery"
+          >
+            <div class="slide active">
+              <img
+                src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80"
+                alt="New Zealand rabbit"
+              />
+              <div class="slide-caption">New Zealand Breed</div>
+            </div>
+            <div class="slide">
+              <img
+                src="https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=900&q=80"
+                alt="Hyla rabbit"
+              />
+              <div class="slide-caption">Hyla Breed</div>
+            </div>
+            <div class="slide">
+              <img
+                src="https://images.unsplash.com/photo-1591382386627-349b692688ff?auto=format&fit=crop&w=900&q=80"
+                alt="Chinchilla rabbit"
+              />
+              <div class="slide-caption">Chinchilla Breed</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="breeds">
+          <h2>Our Rabbit Breeds</h2>
+          <p class="section-sub">
+            Quality breeds currently raised and available at Funmike Rabbitry
+            Farm:
+          </p>
+          <div class="grid-3">
+            <article class="card">
+              <img
+                class="breed-img"
+                src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=80"
+                alt="New Zealand rabbit"
+              />
+              <h3>New Zealand</h3>
+              <p>
+                A fast growing, docile, and sturdy breed loved by both beginners
+                and commercial rabbit farmers for meat production and breeding.
+              </p>
+            </article>
+            <article class="card">
+              <img
+                class="breed-img"
+                src="https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=700&q=80"
+                alt="Hyla rabbit"
+              />
+              <h3>Hyla</h3>
+              <p>
+                Known for strong maternal instincts, large litter sizes, and
+                steady weight gain. Ideal for building a productive rabbitry.
+              </p>
+            </article>
+            <article class="card">
+              <img
+                class="breed-img"
+                src="https://images.unsplash.com/photo-1591382386627-349b692688ff?auto=format&fit=crop&w=700&q=80"
+                alt="Chinchilla rabbit"
+              />
+              <h3>Chinchilla</h3>
+              <p>
+                Prized for its rich coat, hardy build, and calm temperament. A
+                versatile choice for both pet lovers and breeders.
+              </p>
+            </article>
+          </div>
+
+          <div class="custom-breed-box">
+            <strong>Need a different breed?</strong>
+            Funmike can also help you source other rabbit breeds on request.
+            Just message her on
+            <a
+              href="https://wa.me/2349036462078?text=Hello%20Funmike%20Rabbitry%20Farm%2C%20I%20am%20looking%20for%20a%20specific%20rabbit%20breed."
+              target="_blank"
+              rel="noopener"
+              style="color: var(--primary); font-weight: 700"
+              >WhatsApp (09036462078)</a
+            >
+            or call directly to check availability.
+          </div>
+        </section>
+
+        <section id="services">
+          <h2>Services We Render</h2>
+          <p class="section-sub">
+            Hands on support from healthy livestock sales to breeding guidance.
+          </p>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Rabbit Sales</h3>
+              <p>
+                Healthy, well fed New Zealand, Hyla, and Chinchilla rabbits
+                ready for breeding, farming, or keeping as loving pets.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Mating Services</h3>
+              <p>
+                Safe, supervised rabbit mating with healthy bucks and does to
+                help you grow your colony with strong bloodlines.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Mating Lectures &amp; Coaching</h3>
+              <p>
+                Step by step practical guidance on how rabbits are properly
+                mated, especially what to do when the doe refuses to allow the
+                buck to cross her.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="delivery">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Location &amp; Safe Delivery</h3>
+              <p>
+                <strong>Base Location:</strong> Ondo State, Nigeria<br />
+                <strong>Delivery Coverage:</strong> We deliver safely to
+                <strong>any state in Nigeria</strong>. We have already
+                successfully delivered to states like <strong>Ekiti</strong> and
+                more.
+              </p>
+              <p style="margin-bottom: 0; color: var(--muted)">
+                Contact Funmike on WhatsApp or by phone call to confirm
+                transport arrangements for your state.
+              </p>
+            </div>
+            <div class="quote-banner">
+              "Rabbits are the most beautiful and loving animals you can have.
+              They are very affordable and easy to take care of as well."
+              <div
+                style="
+                  margin-top: 0.65rem;
+                  font-style: normal;
+                  font-weight: 700;
+                "
+              >
+                Funmike Rabbitry Farm
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tips">
+          <h2>Quick Rabbit Care Tips</h2>
+          <p class="section-sub">
+            Simple habits to keep your rabbits healthy and happy.
+          </p>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Clean Water Daily</h3>
+              <p>
+                Always provide fresh, clean drinking water in a clean bowl or
+                nipple drinker to keep rabbits hydrated and active.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Balanced Feeding</h3>
+              <p>
+                Combine quality rabbit pellets with safe, dry greens or hay so
+                their digestion stays strong.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Clean, Dry Hutches</h3>
+              <p>
+                Keep cages well ventilated and clean to prevent stress, odors,
+                and common skin or respiratory issues.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SCAM WARNING SECTION -->
+        <section id="safety">
+          <div class="scam-alert">
+            <h3>Beware of Scammers</h3>
+            <p style="margin: 0">
+              Your safety matters to us.
+              <strong
+                >Funmike Rabbitry Farm will never ask for your bank information,
+                ATM card details, PIN, or OTP for any reason.</strong
+              >
+            </p>
+            <ul>
+              <li>
+                Only communicate through our official phone and WhatsApp number:
+                <strong>09036462078</strong>.
+              </li>
+              <li>
+                Only send enquiries or feedback to our official email:
+                <strong>Funkeayodele15@gmail.com</strong>.
+              </li>
+              <li>
+                Ignore anyone claiming to represent the farm using a different
+                phone number, personal social media account, or urgent pressure
+                messages asking for quick transfers.
+              </li>
+              <li>
+                Do not click suspicious links sent in comments or random
+                messages claiming to be from Funmike Rabbitry Farm.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="feedback">
+          <div class="card">
+            <h2>Send Feedback or Enquiries to Funmike</h2>
+            <p class="section-sub" style="margin-bottom: 0.5rem">
+              Messages submitted here are sent directly to
+              <strong>Funkeayodele15@gmail.com</strong>.
+            </p>
+            <form
+              action="https://formsubmit.co/Funkeayodele15@gmail.com"
+              method="POST"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Message from Funmike Rabbitry Farm Website"
+              />
+              <input type="hidden" name="_captcha" value="false" />
+              <div class="grid-2">
+                <div>
+                  <label for="fb-name">Full Name</label>
+                  <input
+                    id="fb-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                  />
+                </div>
+                <div>
+                  <label for="fb-email">Your Email</label>
+                  <input
+                    id="fb-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
+              </div>
+              <label for="fb-phone">Phone / WhatsApp (optional)</label>
+              <input
+                id="fb-phone"
+                name="phone"
+                type="tel"
+                placeholder="e.g. 080..."
+              />
+              <label for="fb-message"
+                >Feedback / Breed Request / Service Enquiry</label
+              >
+              <textarea
+                id="fb-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Tell Funmike how she can help you..."
+              ></textarea>
+              <button
+                type="submit"
+                class="btn-primary"
+                style="margin-top: 1rem"
+              >
+                Send Message to Email
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <a
+        class="floating-wa"
+        href="https://wa.me/2349036462078?text=Hello%20Funmike%20Rabbitry%20Farm%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+        target="_blank"
+        rel="noopener"
+      >
+        Chat on WhatsApp
+      </a>
+
+      <footer>
+        <div class="footer-inner">
+          <div>
+            <strong>Funmike Rabbitry Farm</strong><br />
+            Ondo State, Nigeria. Safe delivery to any state.
+          </div>
+          <div>
+            Call / WhatsApp: <a href="tel:+2349036462078">09036462078</a><br />
+            Email:
+            <a href="mailto:Funkeayodele15@gmail.com"
+              >Funkeayodele15@gmail.com</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const USERS_KEY = "funmike_rabbitry_users";
+      const SESSION_KEY = "funmike_rabbitry_session";
+      const THEME_KEY = "funmike_rabbitry_theme";
+
+      const loadUsers = () =>
+        JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+      const saveUsers = (u) =>
+        localStorage.setItem(USERS_KEY, JSON.stringify(u));
+
+      const authScreen = document.getElementById("auth-screen");
+      const mainApp = document.getElementById("main-app");
+      const sessionPill = document.getElementById("session-pill");
+
+      // Theme Switcher
+      const authThemeBtn = document.getElementById("auth-theme-btn");
+      const mainThemeBtn = document.getElementById("main-theme-btn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.add("dark-theme");
+          authThemeBtn.textContent = "Light Mode";
+          mainThemeBtn.textContent = "Light Mode";
+        } else {
+          document.body.classList.remove("dark-theme");
+          authThemeBtn.textContent = "Dark Mode";
+          mainThemeBtn.textContent = "Dark Mode";
+        }
+        localStorage.setItem(THEME_KEY, theme);
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.contains("dark-theme");
+        applyTheme(isDark ? "light" : "dark");
+      }
+
+      authThemeBtn.addEventListener("click", toggleTheme);
+      mainThemeBtn.addEventListener("click", toggleTheme);
+      applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+      // Switch between Login and Register tabs on Interface 1
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+
+      tabLogin.addEventListener("click", () => {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+      });
+
+      tabRegister.addEventListener("click", () => {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      });
+
+      // Show/hide password toggles
+      document
+        .getElementById("toggle-login-pw")
+        .addEventListener("change", (e) => {
+          document.getElementById("login-password").type = e.target.checked
+            ? "text"
+            : "password";
+        });
+      document
+        .getElementById("toggle-reg-pw")
+        .addEventListener("change", (e) => {
+          document.getElementById("reg-password").type = e.target.checked
+            ? "text"
+            : "password";
+        });
+
+      // Interface Gate Logic
+      function updateView() {
+        const activeUser = localStorage.getItem(SESSION_KEY);
+        if (activeUser) {
+          authScreen.classList.add("hidden");
+          mainApp.classList.remove("hidden");
+          sessionPill.textContent = "Signed in: " + activeUser;
+          window.scrollTo(0, 0);
+        } else {
+          mainApp.classList.add("hidden");
+          authScreen.classList.remove("hidden");
+          sessionPill.textContent = "";
+        }
+      }
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document
+          .getElementById("reg-email")
+          .value.trim()
+          .toLowerCase();
+        const password = document.getElementById("reg-password").value;
+        const status = document.getElementById("reg-status");
+        const users = loadUsers();
+
+        if (users[email]) {
+          status.textContent =
+            "This email is already registered. Please switch to Login.";
+          return;
+        }
+        users[email] = { password };
+        saveUsers(users);
+        status.textContent =
+          "Account created successfully! Switching to Login...";
+        e.target.reset();
+        setTimeout(() => {
+          tabLogin.click();
+          document.getElementById("login-email").value = email;
+          status.textContent = "";
+        }, 900);
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document
+          .getElementById("login-email")
+          .value.trim()
+          .toLowerCase();
+        const password = document.getElementById("login-password").value;
+        const status = document.getElementById("login-status");
+        const users = loadUsers();
+
+        if (!users[email]) {
+          status.textContent =
+            "Account not found. New users must register first.";
+          return;
+        }
+        if (users[email].password !== password) {
+          status.textContent = "Incorrect password. Please try again.";
+          return;
+        }
+        localStorage.setItem(SESSION_KEY, email);
+        status.textContent = "";
+        e.target.reset();
+        updateView();
+      });
+
+      document.getElementById("nav-logout").addEventListener("click", () => {
+        localStorage.removeItem(SESSION_KEY);
+        updateView();
+      });
+
+      // Animated Rabbit Slideshow
+      const slides = document.querySelectorAll(".slide");
+      let currentSlide = 0;
+      setInterval(() => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }, 3500);
+
+      // Active / Pressed Navigation Tab Highlighting
+      const navTabs = document.querySelectorAll('.nav-links a[href^="#"]');
+      const trackedSections = Array.from(navTabs)
+        .map((tab) => document.querySelector(tab.getAttribute("href")))
+        .filter(Boolean);
+
+      function setActiveTab(id) {
+        navTabs.forEach((tab) => {
+          tab.classList.toggle(
+            "active-tab",
+            tab.getAttribute("href") === "#" + id
+          );
+        });
+      }
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          setActiveTab(tab.getAttribute("href").replace("#", ""));
+        });
+      });
+
+      window.addEventListener("scroll", () => {
+        if (mainApp.classList.contains("hidden")) return;
+        const scrollPos = window.scrollY + 130;
+        for (let i = trackedSections.length - 1; i >= 0; i--) {
+          if (trackedSections[i].offsetTop <= scrollPos) {
+            setActiveTab(trackedSections[i].id);
+            break;
+          }
+        }
+      });
+
+      updateView();
+    </script>
+  </body>
+</html>
